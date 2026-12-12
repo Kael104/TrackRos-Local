@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Primary — emerald: health, balance, progress */
+  --color-primary-50: #ecfdf5;
+  --color-primary-100: #d1fae5;
+  --color-primary-200: #a7f3d0;
+  --color-primary-500: #10b981;
+  --color-primary-600: #059669;
+  --color-primary-700: #047857;
+
+  /* Neutrals — cool slate for a clean, clinical-yet-warm feel */
+  --color-neutral-50: #f8fafc;
+  --color-neutral-100: #f1f5f9;
+  --color-neutral-200: #e2e8f0;
+  --color-neutral-300: #cbd5e1;
+  --color-neutral-400: #94a3b8;
+  --color-neutral-500: #64748b;
+  --color-neutral-600: #475569;
+  --color-neutral-700: #334155;
+  --color-neutral-900: #0f172a;
+
+  /* Semantic aliases */
+  --color-background: var(--color-neutral-50);
+  --color-surface: #ffffff;
+  --color-chrome: var(--color-neutral-100);
+  --color-border: var(--color-neutral-200);
+  --color-border-subtle: var(--color-neutral-100);
+  --color-text-primary: var(--color-neutral-900);
+  --color-text-secondary: var(--color-neutral-600);
+  --color-text-muted: var(--color-neutral-400);
+  --color-primary: var(--color-primary-600);
+  --color-primary-hover: var(--color-primary-700);
+  --color-primary-subtle: var(--color-primary-50);
+
+  /* Macro ring colors — consistent across the app */
+  --color-macro-calories: var(--color-primary-500);
+  --color-macro-calories-track: var(--color-primary-100);
+  --color-macro-protein: #a855f7;
+  --color-macro-protein-track: #f3e8ff;
+  --color-macro-carbs: #3b82f6;
+  --color-macro-carbs-track: #dbeafe;
+  --color-macro-fat: #f97316;
+  --color-macro-fat-track: #ffedd5;
+
+  /* Extended nutrient colors */
+  --color-nutrient-fiber: #059669;
+  --color-nutrient-fiber-track: #d1fae5;
+  --color-nutrient-sugar: #ec4899;
+  --color-nutrient-sugar-track: #fce7f3;
+  --color-nutrient-sodium: #6366f1;
+  --color-nutrient-sodium-track: #e0e7ff;
+  --color-nutrient-saturated-fat: #ea580c;
+  --color-nutrient-saturated-fat-track: #ffedd5;
+  --color-nutrient-cholesterol: #8b5cf6;
+  --color-nutrient-cholesterol-track: #ede9fe;
+  --color-nutrient-potassium: #0d9488;
+  --color-nutrient-potassium-track: #ccfbf1;
+  --color-nutrient-calcium: #2563eb;
+  --color-nutrient-calcium-track: #dbeafe;
+  --color-nutrient-iron: #dc2626;
+  --color-nutrient-iron-track: #fee2e2;
+  --color-nutrient-over-limit: #ef4444;
+
+  /* Meal section accents */
+  --color-meal-breakfast: #f59e0b;
+  --color-meal-lunch: #10b981;
+  --color-meal-dinner: #6366f1;
+  --color-meal-snacks: #ec4899;
+
+  /* Typography */
+  --font-heading: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  /* Spacing scale (8px base) — exposed as custom spacing where useful */
+  --spacing-section: 4rem;
+  --spacing-block: 2rem;
+
+  /* Radius */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+
+  /* Shadows */
+  --shadow-soft: 0 1px 3px 0 rgb(15 23 42 / 0.06), 0 1px 2px -1px rgb(15 23 42 / 0.04);
+  --shadow-card: 0 4px 6px -1px rgb(15 23 42 / 0.05), 0 2px 4px -2px rgb(15 23 42 / 0.04);
+  --shadow-elevated: 0 10px 15px -3px rgb(15 23 42 / 0.06), 0 4px 6px -4px rgb(15 23 42 / 0.04);
+
+  /* Gradients */
+  --background-image-gradient-page: linear-gradient(
+    180deg,
+    var(--color-neutral-50) 0%,
+    #eef2f6 100%
+  );
+  --background-image-gradient-brand: linear-gradient(
+    135deg,
+    var(--color-primary-500) 0%,
+    var(--color-primary-700) 100%
+  );
+  --background-image-gradient-accent: linear-gradient(
+    90deg,
+    var(--color-primary-500),
+    var(--color-primary-200)
+  );
+  --background-image-gradient-card-shine: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 0.9) 0%,
+    rgb(248 250 252 / 0.6) 100%
+  );
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Neutrals — remap so bg-neutral-* and text-neutral-* adapt automatically */
+  --color-neutral-50: #1e293b;
+  --color-neutral-100: #334155;
+  --color-neutral-200: #475569;
+  --color-neutral-300: #64748b;
+  --color-neutral-400: #94a3b8;
+  --color-neutral-500: #cbd5e1;
+  --color-neutral-600: #e2e8f0;
+  --color-neutral-700: #f1f5f9;
+  --color-neutral-900: #f8fafc;
+
+  /* Semantic aliases */
+  --color-background: #0f172a;
+  --color-surface: #1e293b;
+  --color-chrome: #0f172a;
+  --color-border: #334155;
+  --color-border-subtle: #1e293b;
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #94a3b8;
+  --color-text-muted: #64748b;
+  --color-primary-subtle: rgb(16 185 129 / 0.15);
+
+  /* Macro ring track tints */
+  --color-macro-calories-track: rgb(16 185 129 / 0.2);
+  --color-macro-protein-track: rgb(168 85 247 / 0.2);
+  --color-macro-carbs-track: rgb(59 130 246 / 0.2);
+  --color-macro-fat-track: rgb(249 115 22 / 0.2);
+
+  /* Nutrient track tints */
+  --color-nutrient-fiber-track: rgb(5 150 105 / 0.2);
+  --color-nutrient-sugar-track: rgb(236 72 153 / 0.2);
+  --color-nutrient-sodium-track: rgb(99 102 241 / 0.2);
+  --color-nutrient-saturated-fat-track: rgb(234 88 12 / 0.2);
+  --color-nutrient-cholesterol-track: rgb(139 92 246 / 0.2);
+  --color-nutrient-potassium-track: rgb(13 148 136 / 0.2);
+  --color-nutrient-calcium-track: rgb(37 99 235 / 0.2);
+  --color-nutrient-iron-track: rgb(220 38 38 / 0.2);
+
+  /* Status colors */
+  --color-red-50: rgb(127 29 29 / 0.25);
+  --color-red-200: rgb(239 68 68 / 0.35);
+  --color-red-300: rgb(239 68 68 / 0.45);
+  --color-red-600: #f87171;
+  --color-red-700: #fca5a5;
+
+  --color-amber-50: rgb(120 53 15 / 0.25);
+  --color-amber-100: rgb(120 53 15 / 0.35);
+  --color-amber-200: rgb(245 158 11 / 0.35);
+  --color-amber-700: #fcd34d;
+  --color-amber-800: #fde68a;
+  --color-amber-900: #fef3c7;
+
+  --color-green-50: rgb(20 83 45 / 0.25);
+  --color-green-200: rgb(34 197 94 / 0.35);
+  --color-green-300: rgb(34 197 94 / 0.45);
+  --color-green-700: #86efac;
+
+  /* Shadows */
+  --shadow-soft: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.2);
+  --shadow-card: 0 4px 6px -1px rgb(0 0 0 / 0.35), 0 2px 4px -2px rgb(0 0 0 / 0.25);
+  --shadow-elevated: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+
+  /* Gradients */
+  --background-image-gradient-page: linear-gradient(
+    180deg,
+    #0f172a 0%,
+    #1e293b 100%
+  );
+  --background-image-gradient-card-shine: linear-gradient(
+    135deg,
+    rgb(30 41 59 / 0.9) 0%,
+    rgb(15 23 42 / 0.6) 100%
+  );
+}
+
+body {
+  background-color: var(--color-background);
+  background-image: var(--background-image-gradient-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.625;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+  button:not(:disabled) {
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease,
+      box-shadow 150ms ease,
+      transform 150ms ease,
+      filter 150ms ease;
+  }
+
+  button:not(:disabled):hover {
+    filter: brightness(0.94);
+  }
+
+  button:not(:disabled):active {
+    transform: scale(0.98);
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  .dark button:not(:disabled):hover {
+    filter: brightness(1.12);
+  }
+}

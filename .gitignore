@@ -1,0 +1,24 @@
+# Personal data: the food log lives here
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Secrets: .env.local holds the Gemini API key (.env.example stays tracked)
+.env
+.env.*
+!.env.example
+
+# Node / Next.js
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Local tooling and OS files
+.claude/settings.local.json
+Thumbs.db
+.DS_Store
