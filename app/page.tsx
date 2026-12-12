@@ -28,7 +28,11 @@ export default function DashboardPage() {
           description="Your daily macro overview and meal summary."
         />
         <button
-          onClick={() => void resetDay()}
+          onClick={() => {
+            if (window.confirm("Delete everything logged for today? This cannot be undone.")) {
+              void resetDay();
+            }
+          }}
           disabled={loading}
           className="mt-1 shrink-0 rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text-secondary transition-colors hover:border-red-300 hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-50"
         >
